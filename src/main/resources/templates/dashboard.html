@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body data-page="dashboard">
+
+<header class="navbar">
+    <a th:href="@{/}" class="logo">CampusFix<span>.</span></a>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/report-issue}">Report Issue</a>
+        <a th:href="@{/dashboard}" class="active">Dashboard</a>
+        <a th:href="@{/admin}">Admin</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="dashboard-heading">
+        <div>
+            <h1>Issue Dashboard</h1>
+            <p>View and track all reported campus issues.</p>
+        </div>
+
+        <a th:href="@{/report-issue}" class="btn btn-primary">
+            + Report New Issue
+        </a>
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Issues</h3>
+            <p id="totalCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p id="pendingCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <p id="progressCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved</h3>
+            <p id="resolvedCount">0</p>
+        </div>
+
+    </section>
+
+    <section class="issues-section">
+
+        <div class="section-header">
+            <h2>Reported Issues</h2>
+
+            <button class="btn btn-outline" onclick="loadIssues()">
+                Refresh
+            </button>
+        </div>
+
+        <div id="issuesContainer" class="issues-grid">
+            <p>Loading reported issues...</p>
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 CampusFix. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>

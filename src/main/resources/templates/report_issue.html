@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Issue | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body data-page="report">
+
+<header class="navbar">
+    <a th:href="@{/}" class="logo">CampusFix<span>.</span></a>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/report-issue}" class="active">Report Issue</a>
+        <a th:href="@{/dashboard}">Dashboard</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <h1>Report a Campus Issue</h1>
+        <p>Help us improve your campus by reporting a problem.</p>
+    </div>
+
+    <section class="form-card">
+
+        <form id="issueForm">
+
+            <div class="form-group">
+                <label for="title">Issue Title</label>
+                <input type="text" id="title" name="title"
+                       placeholder="Example: Classroom projector not working"
+                       required>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description"
+                          rows="5"
+                          placeholder="Describe the problem in detail..."
+                          required></textarea>
+            </div>
+
+            <div class="form-row">
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+
+                    <select id="category" name="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Classroom">Classroom</option>
+                        <option value="Hostel">Hostel</option>
+                        <option value="Electrical">Electrical</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Network">Network / Wi-Fi</option>
+                        <option value="Cleanliness">Cleanliness</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="priority">Priority</label>
+
+                    <select id="priority" name="priority" required>
+                        <option value="">Select Priority</option>
+                        <option value="Low">Low</option>
+                        <option value="Medium">Medium</option>
+                        <option value="High">High</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <div class="form-group">
+                <label for="reporterName">Your Name</label>
+                <input type="text" id="reporterName"
+                       name="reporterName"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">
+                Submit Issue
+            </button>
+
+            <p id="formMessage" class="message" aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 CampusFix. All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
