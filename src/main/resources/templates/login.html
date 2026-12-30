@@ -1,16 +1,79 @@
+```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Log in | Campusfix</title>
-	<link rel="stylesheet" th:href="@{/css/style.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
 </head>
 <body>
-	<main>
-		<h1>Log in</h1>
-		<a th:href="@{/}">Home</a>
-	</main>
-	<script th:src="@{/js/script.js}"></script>
+
+<header class="navbar">
+    <a th:href="@{/}" class="logo">CampusFix<span>.</span></a>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/report-issue}">Report Issue</a>
+        <a th:href="@{/dashboard}">Dashboard</a>
+    </nav>
+</header>
+
+<main class="login-container">
+
+    <section class="login-card">
+
+        <div class="login-icon">👤</div>
+
+        <h1>Welcome Back!</h1>
+
+        <p>Login to your CampusFix account</p>
+
+        <form id="loginForm">
+
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required>
+            </div>
+
+            <button type="submit" class="btn btn-primary full-width">
+                Login
+            </button>
+
+            <p id="loginMessage" class="message" aria-live="polite"></p>
+
+        </form>
+
+        <p class="login-footer">
+            Don't have an account? Contact your campus administrator.
+        </p>
+
+        <a th:href="@{/}" class="back-link">← Back to Home</a>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 CampusFix. All Rights Reserved.</p>
+</footer>
+
 </body>
 </html>
+```

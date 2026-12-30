@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | CampusFix</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/script.js}" defer></script>
+</head>
+<body data-page="admin">
+
+<header class="navbar">
+    <a th:href="@{/}" class="logo">CampusFix<span>.</span></a>
+
+    <nav>
+        <a th:href="@{/}">Home</a>
+        <a th:href="@{/dashboard}">Dashboard</a>
+        <a th:href="@{/admin}" class="active">Admin</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <h1>Admin Dashboard</h1>
+        <p>Manage and monitor all reported campus issues.</p>
+    </div>
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <h3>Total Issues</h3>
+            <p id="totalCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Pending</h3>
+            <p id="pendingCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>In Progress</h3>
+            <p id="progressCount">0</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Resolved</h3>
+            <p id="resolvedCount">0</p>
+        </div>
+
+    </section>
+
+    <section class="issues-section">
+
+        <div class="section-header">
+            <h2>Manage Issues</h2>
+
+            <button class="btn btn-outline" onclick="loadIssues()">
+                Refresh
+            </button>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table class="issues-table">
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>Priority</th>
+                        <th>Reporter</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adminIssuesBody">
+                    <tr>
+                        <td colspan="7">Loading issues...</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <p id="adminMessage" class="message" aria-live="polite"></p>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>© 2026 CampusFix. Admin Management Portal.</p>
+</footer>
+
+</body>
+</html>
