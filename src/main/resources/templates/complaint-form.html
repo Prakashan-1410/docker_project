@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Submit Complaint - CampusFix</title>
+</head>
+<body>
+
+    <h1>Submit Your Complaint</h1>
+
+    <form th:action="@{/complaints/save}"
+          th:object="${complaint}" method="post">
+
+        <label>Complaint Title:</label>
+        <input type="text" th:field="*{title}" required>
+        <br><br>
+
+        <label>Category:</label>
+        <select th:field="*{category}" required>
+            <option value="">Select Category</option>
+            <option value="Electrical">Electrical</option>
+            <option value="Water">Water</option>
+            <option value="Classroom">Classroom</option>
+            <option value="Cleaning">Cleaning</option>
+            <option value="Other">Other</option>
+        </select>
+        <br><br>
+
+        <label>Description:</label>
+        <textarea th:field="*{description}" required></textarea>
+        <br><br>
+
+        <button type="submit">Submit Complaint</button>
+
+    </form>
+
+    <br>
+    <a href="/complaints">View All Complaints</a>
+
+</body>
+</html>
