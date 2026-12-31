@@ -37,22 +37,22 @@
 
         <div class="stat-card">
             <h3>Total Issues</h3>
-            <p id="totalCount">0</p>
+            <p id="totalCount" th:text="${totalCount != null ? totalCount : 0}">0</p>
         </div>
 
         <div class="stat-card">
             <h3>Pending</h3>
-            <p id="pendingCount">0</p>
+            <p id="pendingCount" th:text="${pendingCount != null ? pendingCount : 0}">0</p>
         </div>
 
         <div class="stat-card">
             <h3>In Progress</h3>
-            <p id="progressCount">0</p>
+            <p id="progressCount" th:text="${progressCount != null ? progressCount : 0}">0</p>
         </div>
 
         <div class="stat-card">
             <h3>Resolved</h3>
-            <p id="resolvedCount">0</p>
+            <p id="resolvedCount" th:text="${resolvedCount != null ? resolvedCount : 0}">0</p>
         </div>
 
     </section>
@@ -67,8 +67,24 @@
             </button>
         </div>
 
+        <p class="message error" th:if="${errorMessage != null}" th:text="${errorMessage}"></p>
+
         <div id="issuesContainer" class="issues-grid">
-            <p>Loading reported issues...</p>
+            <p th:if="${errorMessage == null and #lists.isEmpty(issues)}">No campus issues reported yet.</p>
+
+            <div class="issue-card" th:each="issue : ${issues}">
+                <h3 th:text="${issue.title}">Issue Title</h3>
+                <p th:text="${issue.description}">Issue description</p>
+                <p>Category: <span th:text="${issue.category}">Category</span></p>
+                <p>Priority: <span th:text="${issue.priority}">Priority</span></p>
+                <p>Reported by: <span th:text="${issue.reporterName}">Reporter</span></p>
+                <p>Date: <span th:text="${issue.createdAt != null ? #temporals.format(issue.createdAt, 'dd/MM/yyyy') : 'N/A'}">Date</span></p>
+                <div class="issue-meta">
+                    <span class="status"
+                          th:classappend="${#strings.equalsIgnoreCase(issue.status, 'Resolved')} ? ' status-resolved' : (${#strings.equalsIgnoreCase(issue.status, 'In Progress')} ? ' status-in-progress' : ' status-pending')"
+                          th:text="${issue.status != null ? issue.status : 'Open'}">Open</span>
+                </div>
+            </div>
         </div>
 
     </section>

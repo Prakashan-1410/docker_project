@@ -12,9 +12,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const issueForm = document.getElementById("issueForm");
     const loginForm = document.getElementById("loginForm");
 
-    // Report issue form
+    // Report issue form validation without blocking normal HTML form submission
     if (issueForm) {
-        issueForm.addEventListener("submit", submitIssue);
+        issueForm.addEventListener("submit", validateIssueForm);
     }
 
     // Login form
@@ -27,18 +27,18 @@ document.addEventListener("DOMContentLoaded", function () {
         document.getElementById("issuesContainer") ||
         document.getElementById("adminIssuesBody")
     ) {
-        loadIssues();
+        loadIssues(false);
     }
 });
 
 
 /* =====================================
-   1. SUBMIT NEW ISSUE
+   1. SUBMIT NEW ISSUE (SPRING MVC FORM)
 ===================================== */
 
-async function submitIssue(event) {
+let isSubmittingIssue = false;
 
-    event.preventDefault();
+function validateIssueForm(event) {
 
     const message = document.getElementById("formMessage");
     const submitButton = event.target.querySelector(
@@ -48,55 +48,28 @@ async function submitIssue(event) {
     const issueData = {
         title: document.getElementById("title").value.trim(),
         description: document.getElementById("description").value.trim(),
-        category: document.getElementById("category").value,
-        priority: document.getElementById("priority").value,
+        category: document.getElementById("category").value.trim(),
+        priority: document.getElementById("priority").value.trim(),
         reporterName: document.getElementById("reporterName").value.trim()
     };
 
     if (Object.values(issueData).some(value => !value)) {
+        event.preventDefault();
         showMessage(message, "Please fill all fields.", "error");
         return;
     }
 
-    submitButton.disabled = true;
-    submitButton.textContent = "Submitting...";
+    if (isSubmittingIssue) {
+        event.preventDefault();
+        return;
+    }
 
-    try {
-
-        const response = await fetch(API_URL, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(issueData)
-        });
-
-        if (!response.ok) {
-            throw new Error("Unable to submit issue.");
-        }
-
-        showMessage(
-            message,
-            "Issue submitted successfully!",
-            "success"
-        );
-
-        event.target.reset();
-
-    } catch (error) {
-
-        showMessage(
-            message,
-            "Submission failed. Please check the backend connection.",
-            "error"
-        );
-
-        console.error("Submit error:", error);
-
-    } finally {
-
-        submitButton.disabled = false;
-        submitButton.textContent = "Submit Issue";
+    isSubmittingIssue = true;
+    if (submitButton) {
+        submitButton.textContent = "Submitting...";
+        setTimeout(() => {
+            submitButton.disabled = true;
+        }, 0);
     }
 }
 
@@ -105,16 +78,17 @@ async function submitIssue(event) {
    2. LOAD ALL ISSUES
 ===================================== */
 
-async function loadIssues() {
+async function loadIssues(showLoading = true) {
 
     const container = document.getElementById("issuesContainer");
     const adminBody = document.getElementById("adminIssuesBody");
+    const hasServerDashboardCards = container && container.querySelector(".issue-card");
 
-    if (container) {
+    if (container && showLoading && !hasServerDashboardCards) {
         container.textContent = "Loading issues...";
     }
 
-    if (adminBody) {
+    if (adminBody && showLoading) {
         adminBody.textContent = "";
 
         const row = adminBody.insertRow();
@@ -151,12 +125,12 @@ async function loadIssues() {
 
         console.error("Loading error:", error);
 
-        if (container) {
+        if (container && !hasServerDashboardCards) {
             container.textContent =
                 "Unable to load issues. Please check the backend.";
         }
 
-        if (adminBody) {
+        if (adminBody && showLoading) {
             adminBody.textContent = "";
 
             const row = adminBody.insertRow();
@@ -205,7 +179,7 @@ function displayDashboardIssues(issues, container) {
             (issue.reporterName || issue.reporter_name || "N/A");
 
         const status = document.createElement("span");
-        status.textContent = issue.status || "Pending";
+        status.textContent = issue.status || "Open";
         status.className = "status " + getStatusClass(issue.status);
 
         const date = document.createElement("p");
@@ -267,7 +241,7 @@ function displayAdminIssues(issues, tableBody) {
         const statusCell = row.insertCell();
 
         const status = document.createElement("span");
-        status.textContent = issue.status || "Pending";
+        status.textContent = issue.status || "Open";
         status.className = "status " + getStatusClass(issue.status);
 
         statusCell.appendChild(status);
@@ -276,7 +250,7 @@ function displayAdminIssues(issues, tableBody) {
 
         const select = document.createElement("select");
 
-        ["Pending", "In Progress", "Resolved"].forEach(value => {
+        ["Open", "Pending", "In Progress", "Resolved"].forEach(value => {
 
             const option = document.createElement("option");
 
@@ -284,7 +258,7 @@ function displayAdminIssues(issues, tableBody) {
             option.textContent = value;
 
             if (
-                (issue.status || "Pending").toLowerCase() ===
+                (issue.status || "Open").toLowerCase() ===
                 value.toLowerCase()
             ) {
                 option.selected = true;
@@ -363,9 +337,10 @@ function updateStatistics(issues) {
 
     const total = issues.length;
 
-    const pending = issues.filter(issue =>
-        (issue.status || "Pending").toLowerCase() === "pending"
-    ).length;
+    const pending = issues.filter(issue => {
+        const status = (issue.status || "Open").toLowerCase();
+        return status === "open" || status === "pending";
+    }).length;
 
     const progress = issues.filter(issue =>
         (issue.status || "").toLowerCase() === "in progress"
@@ -411,8 +386,9 @@ function addCell(row, value) {
 // Get status CSS class
 function getStatusClass(status) {
 
-    switch ((status || "Pending").toLowerCase()) {
+    switch ((status || "Open").toLowerCase()) {
 
+        case "open":
         case "pending":
             return "status-pending";
 

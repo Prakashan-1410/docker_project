@@ -30,22 +30,22 @@
 
         <div class="stat-card">
             <h3>Total Issues</h3>
-            <p id="totalCount">0</p>
+            <p id="totalCount" th:text="${totalCount != null ? totalCount : 0}">0</p>
         </div>
 
         <div class="stat-card">
             <h3>Pending</h3>
-            <p id="pendingCount">0</p>
+            <p id="pendingCount" th:text="${pendingCount != null ? pendingCount : 0}">0</p>
         </div>
 
         <div class="stat-card">
             <h3>In Progress</h3>
-            <p id="progressCount">0</p>
+            <p id="progressCount" th:text="${progressCount != null ? progressCount : 0}">0</p>
         </div>
 
         <div class="stat-card">
             <h3>Resolved</h3>
-            <p id="resolvedCount">0</p>
+            <p id="resolvedCount" th:text="${resolvedCount != null ? resolvedCount : 0}">0</p>
         </div>
 
     </section>
@@ -77,8 +77,21 @@
                 </thead>
 
                 <tbody id="adminIssuesBody">
-                    <tr>
-                        <td colspan="7">Loading issues...</td>
+                    <tr th:if="${errorMessage == null and #lists.isEmpty(issues)}">
+                        <td colspan="7">No issues available.</td>
+                    </tr>
+                    <tr th:each="issue : ${issues}">
+                        <td th:text="${issue.id}">1</td>
+                        <td th:text="${issue.title}">Title</td>
+                        <td th:text="${issue.category}">Category</td>
+                        <td th:text="${issue.priority}">Priority</td>
+                        <td th:text="${issue.reporterName}">Reporter</td>
+                        <td>
+                            <span class="status"
+                                  th:classappend="${#strings.equalsIgnoreCase(issue.status, 'Resolved')} ? ' status-resolved' : (${#strings.equalsIgnoreCase(issue.status, 'In Progress')} ? ' status-in-progress' : ' status-pending')"
+                                  th:text="${issue.status != null ? issue.status : 'Open'}">Open</span>
+                        </td>
+                        <td>Loading controls...</td>
                     </tr>
                 </tbody>
 
@@ -86,7 +99,10 @@
 
         </div>
 
-        <p id="adminMessage" class="message" aria-live="polite"></p>
+        <p id="adminMessage"
+           th:class="${errorMessage != null} ? 'message error' : 'message'"
+           th:text="${errorMessage != null ? errorMessage : ''}"
+           aria-live="polite"></p>
 
     </section>
 
